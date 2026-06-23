@@ -1,8 +1,10 @@
 import { Response } from "express";
+
 export interface PaginationMeta {
     page: number;
     limit: number;
     total: number;
+    totalPages: number;
 }
 
 export interface ApiResponse<T> {
@@ -10,7 +12,7 @@ export interface ApiResponse<T> {
     success: boolean;
     message: string;
     data: T;
-    meta?: PaginationMeta; // optional
+    meta?: PaginationMeta;
 }
 
 export class ApiResponseHelper {
@@ -26,10 +28,11 @@ export class ApiResponseHelper {
             success: true,
             message,
             data,
-            meta
-        }
+            meta,
+        };
         return res.status(status).json(response);
     }
+
     static error(
         res: Response,
         message: string = "Error",
@@ -40,8 +43,8 @@ export class ApiResponseHelper {
             status,
             success: false,
             message,
-            data
-        }
+            data: data ?? null,
+        };
         return res.status(status).json(response);
     }
 }

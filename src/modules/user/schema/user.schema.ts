@@ -23,6 +23,15 @@ const userSchema = new Schema<IUser>(
             minlength: 6,
             select: false,
         },
+        profileImage: {
+            type: String,
+            default: null,
+        },
+        role: {
+            type: String,
+            enum: ["user", "admin"],
+            default: "user",
+        },
     },
     {
         timestamps: true,

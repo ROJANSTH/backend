@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+import path from "path";
 import { connectDatabase } from "./src/config/db.config";
 import { env } from "./src/config/env.config";
 import routes from "./src/routes";
@@ -17,6 +18,7 @@ app.use(
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 app.get("/health", (_req, res) => {
     return ApiResponseHelper.success(res, { status: "ok" }, "Server is running");
