@@ -40,7 +40,7 @@ export class ApiResponseHelper {
             status,
             success: false,
             message,
-            data
+            data: data ?? null,
         }
         return res.status(status).json(response);
     }

@@ -23,6 +23,10 @@ const userSchema = new Schema<IUser>(
             minlength: 6,
             select: false,
         },
+        profileImage: {
+            type: String,
+            default: null,
+        },
     },
     {
         timestamps: true,
