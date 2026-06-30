@@ -27,11 +27,14 @@ const userSchema = new Schema<IUser>(
             type: String,
             default: null,
         },
+<<<<<<< HEAD
         role: {
             type: String,
             enum: ["user", "admin"],
             default: "user",
         },
+=======
+>>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
     },
     {
         timestamps: true,

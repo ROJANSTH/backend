@@ -6,7 +6,10 @@ export interface IUser extends Document {
     email: string;
     password: string;
     profileImage?: string | null;
+<<<<<<< HEAD
     role: "user" | "admin";
+=======
+>>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
     createdAt: Date;
     updatedAt: Date;
 }
@@ -16,7 +19,10 @@ export interface IUserResponse {
     name: string;
     email: string;
     profileImage?: string | null;
+<<<<<<< HEAD
     role: string;
+=======
+>>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
     createdAt: Date;
 }
 
