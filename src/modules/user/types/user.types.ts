@@ -6,10 +6,13 @@ export interface IUser extends Document {
     email: string;
     password: string;
     profileImage?: string | null;
-<<<<<<< HEAD
-    role: "user" | "admin";
-=======
->>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
+    role: "user" | "owner" | "admin";
+    status: "active" | "suspended";
+    authVersion: number;
+    passwordResetCodeHash?: string | null;
+    passwordResetExpiresAt?: Date | null;
+    passwordResetRequestedAt?: Date | null;
+    passwordResetAttempts?: number;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -19,10 +22,8 @@ export interface IUserResponse {
     name: string;
     email: string;
     profileImage?: string | null;
-<<<<<<< HEAD
     role: string;
-=======
->>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
+    status: string;
     createdAt: Date;
 }
 
