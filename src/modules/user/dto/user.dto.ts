@@ -17,6 +17,19 @@ export const loginUserDto = z.object({
     password: z.string().min(1, "Password is required"),
 });
 
+export const forgotPasswordDto = z.object({
+    email: z.string().trim().toLowerCase().email("Please provide a valid email address"),
+});
+
+export const resetPasswordDto = z.object({
+    email: z.string().trim().toLowerCase().email("Please provide a valid email address"),
+    code: z.string().trim().regex(/^\d{6}$/, "Reset code must contain 6 digits"),
+    newPassword: z
+        .string()
+        .min(6, "New password must be at least 6 characters")
+        .max(100, "New password must not exceed 100 characters"),
+});
+
 export const updateProfileDto = z
     .object({
         name: z
@@ -53,4 +66,6 @@ export const updateProfileDto = z
 
 export type RegisterUserDto = z.infer<typeof registerUserDto>;
 export type LoginUserDto = z.infer<typeof loginUserDto>;
+export type ForgotPasswordDto = z.infer<typeof forgotPasswordDto>;
+export type ResetPasswordDto = z.infer<typeof resetPasswordDto>;
 export type UpdateProfileDto = z.infer<typeof updateProfileDto>;
