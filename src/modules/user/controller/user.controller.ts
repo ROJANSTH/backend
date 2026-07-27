@@ -4,6 +4,50 @@ import { updateProfileDto } from "../dto/user.dto";
 import { ApiResponseHelper } from "../../../utils/apihelper.util";
 
 export class UserController {
+    static async forgotPassword(req: Request, res: Response): Promise<Response> {
+        try {
+            await UserService.requestPasswordReset(req.body);
+            return ApiResponseHelper.success(
+                res,
+                null,
+                "If an active account exists for that email, a reset code has been sent."
+            );
+        } catch (error) {
+            if (error instanceof Error && error.message === "EMAIL_NOT_CONFIGURED") {
+                return ApiResponseHelper.error(
+                    res,
+                    "Password reset email is not configured. Contact support.",
+                    503
+                );
+            }
+            return ApiResponseHelper.error(
+                res,
+                "The reset email could not be sent. Please try again later.",
+                503
+            );
+        }
+    }
+
+    static async resetPassword(req: Request, res: Response): Promise<Response> {
+        try {
+            await UserService.resetPassword(req.body);
+            return ApiResponseHelper.success(
+                res,
+                null,
+                "Password reset successfully. You can now sign in."
+            );
+        } catch (error) {
+            if (error instanceof Error && error.message === "INVALID_RESET_CODE") {
+                return ApiResponseHelper.error(
+                    res,
+                    "The reset code is invalid, expired, or has too many failed attempts.",
+                    400
+                );
+            }
+            return ApiResponseHelper.error(res, "Password reset failed.", 500);
+        }
+    }
+
     static async register(req: Request, res: Response): Promise<Response> {
         try {
             const result = await UserService.register(req.body);
@@ -47,6 +91,9 @@ export class UserController {
                     "Invalid email or password",
                     401
                 );
+            }
+            if (error instanceof Error && error.message === "ACCOUNT_SUSPENDED") {
+                return ApiResponseHelper.error(res, "This account has been suspended", 403);
             }
             return ApiResponseHelper.error(
                 res,
