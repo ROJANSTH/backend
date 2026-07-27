@@ -27,14 +27,17 @@ const userSchema = new Schema<IUser>(
             type: String,
             default: null,
         },
-<<<<<<< HEAD
         role: {
             type: String,
-            enum: ["user", "admin"],
+            enum: ["user", "owner", "admin"],
             default: "user",
         },
-=======
->>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
+        status: { type: String, enum: ["active", "suspended"], default: "active", index: true },
+        authVersion: { type: Number, default: 0, min: 0, select: false },
+        passwordResetCodeHash: { type: String, default: null, select: false },
+        passwordResetExpiresAt: { type: Date, default: null, select: false },
+        passwordResetRequestedAt: { type: Date, default: null, select: false },
+        passwordResetAttempts: { type: Number, default: 0, min: 0, select: false },
     },
     {
         timestamps: true,
