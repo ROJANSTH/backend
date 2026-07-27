@@ -44,11 +44,7 @@ export class ApiResponseHelper {
             success: false,
             message,
             data: data ?? null,
-<<<<<<< HEAD
         };
-=======
-        }
->>>>>>> 0989eab2929581607305333e27c0bdbc6b90b6b4
         return res.status(status).json(response);
     }
 }
