@@ -3,6 +3,8 @@ import { UserController } from "../controller/user.controller";
 import {
     registerUserDto,
     loginUserDto,
+    forgotPasswordDto,
+    resetPasswordDto,
 } from "../dto/user.dto";
 import { validate } from "../../../middleware/validate.middleware";
 import { authenticate } from "../../../middleware/auth.middleware";
@@ -32,6 +34,16 @@ userRouter.post(
 );
 
 userRouter.post("/login", validate(loginUserDto), UserController.login);
+userRouter.post(
+    "/forgot-password",
+    validate(forgotPasswordDto),
+    UserController.forgotPassword
+);
+userRouter.post(
+    "/reset-password",
+    validate(resetPasswordDto),
+    UserController.resetPassword
+);
 
 userRouter.get("/whoami", authenticate, UserController.whoami);
 
