@@ -26,6 +26,11 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/v1", routes);
 
+app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    console.error(error);
+    return ApiResponseHelper.error(res, "An unexpected server error occurred", 500);
+});
+
 app.use((_req, res) => {
     return ApiResponseHelper.error(res, "Route not found", 404);
 });
