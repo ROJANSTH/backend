@@ -4,14 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch index.ts",
-    "start": "tsx index.ts",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/src/index.js",
     "build": "tsc",
     "seed": "tsx scripts/seed.ts",
     "seed:hostels": "tsx scripts/seed-hostels.ts",
     "migrate:admin": "tsx scripts/migrate-admin-fields.ts",
     "test:admin-smoke": "tsx scripts/admin-smoke.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "tsx --test --test-concurrency=1 tests/**/*.test.ts",
+    "test:integration": "tsx --test --test-concurrency=1 tests/integration/*.test.ts",
+    "test:unit": "tsx --test --test-concurrency=1 tests/unit/**/*.test.ts"
   },
   "keywords": [],
   "author": "",
