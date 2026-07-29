@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { after, before, beforeEach, test } from "node:test";
+import { afterAll as after, beforeAll as before, beforeEach, test } from "@jest/globals";
 import {
     apiRequest,
     clearTestDatabase,

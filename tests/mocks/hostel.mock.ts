@@ -6,10 +6,12 @@ export const testHostel = {
     pricePerNight: 1200,
     totalBeds: 12,
     availableBeds: 10,
-    roomTypes: ["mixed-dorm"],
-    genderPolicy: "mixed",
+    roomTypes: ["mixed-dorm"] as Array<
+        "mixed-dorm" | "female-dorm" | "male-dorm" | "private"
+    >,
+    genderPolicy: "mixed" as "mixed" | "female-only" | "male-only",
     amenities: ["WiFi", "Locker"],
     images: ["/hostels/test-hostel.png"],
     active: true,
-    moderationStatus: "approved",
+    moderationStatus: "approved" as "pending" | "approved" | "rejected",
 };

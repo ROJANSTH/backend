@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "@jest/globals";
 import type { Request, Response } from "express";
 import { KhaltiController } from "../../../src/modules/payment/controller/khalti.controller";
 import { KhaltiService } from "../../../src/modules/payment/service/khalti.service";
